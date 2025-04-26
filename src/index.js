@@ -1,5 +1,6 @@
 import { Cam } from "onvif";
 import { getFfmpegCommand } from "./ffmpeg.js";
+import { log } from "./log.js";
 import { settings } from "./settings.js";
 
 log("info", "🚀 App started");
