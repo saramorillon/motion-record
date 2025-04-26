@@ -2,6 +2,8 @@ import { Cam } from "onvif";
 import { getFfmpegCommand } from "./ffmpeg.js";
 import { settings } from "./settings.js";
 
+log("info", "🚀 App started");
+
 const { HOSTNAME, USERNAME, PASSWORD, DURATION } = settings;
 
 const cam = new Cam(
@@ -16,7 +18,7 @@ const cam = new Cam(
 );
 
 async function onConnect() {
-	console.log("🛜 Camera connected");
+	log("info", "🛜 Camera connected");
 
 	let timeout;
 	let command;

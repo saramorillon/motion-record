@@ -1,5 +1,6 @@
 import ffmpeg from "fluent-ffmpeg";
 import { resolve } from "node:path";
+import { log } from "./log.js";
 import { settings } from "./settings.js";
 
 const { HOSTNAME, USERNAME, PASSWORD, OUT_DIR } = settings;
@@ -17,14 +18,14 @@ export function getFfmpegCommand() {
 }
 
 function onStart() {
-	console.log("🎬 Start recording");
+	log("info", "🎬 Start recording");
 }
 
 function onError(err, stdout, stderr) {
 	if (err.message === "ffmpeg was killed with signal SIGKILL") {
-		console.log("✅ Stopped");
+		log("info", "✅ Stopped");
 	} else {
-		console.error("❌ Error", err.message);
-		console.error(stderr);
+		log("error", `❌ Error ${err.message}`);
+		log("error", stderr);
 	}
 }
