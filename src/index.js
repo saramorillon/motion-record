@@ -1,42 +1,17 @@
-import { Cam } from "onvif";
-import { getFfmpegCommand } from "./ffmpeg.js";
+import http from "node:http";
+import { cam } from "./cam.js";
 import { log } from "./log.js";
-import { settings } from "./settings.js";
+import { record } from "./record.js";
+import { router } from "./router.js";
 
-log("info", "🚀 App started");
+const server = http.createServer((req, res) => router.listen(req, res));
 
-const { HOSTNAME, USERNAME, PASSWORD, DURATION } = settings;
+server.listen(3000, () => {
+  console.log("🚀 Server started");
+});
 
-const cam = new Cam(
-	{
-		hostname: HOSTNAME,
-		port: 2020,
-		username: USERNAME,
-		password: PASSWORD,
-		autoconnect: true,
-	},
-	onConnect,
-);
+cam.connect(() => {
+  log("info", "🛜 Camera connected");
+});
 
-async function onConnect() {
-	log("info", "🛜 Camera connected");
-
-	let timeout;
-	let command;
-
-	cam.on("event", () => {
-		if (command) {
-			clearTimeout(timeout);
-		} else {
-			command = getFfmpegCommand();
-			command.run();
-		}
-
-		timeout = setTimeout(() => {
-			if (command) {
-				command.kill();
-				command = undefined;
-			}
-		}, DURATION);
-	});
-}
+cam.on("event", record);
