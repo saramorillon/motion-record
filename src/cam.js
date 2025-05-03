@@ -1,12 +1,12 @@
-import { Cam } from "onvif";
+import { Cam } from "onvif/promises/index.js";
 import { settings } from "./settings.js";
 
-const { HOSTNAME, USERNAME, PASSWORD } = settings;
+const { CAMERA_HOSTNAME, CAMERA_USERNAME, CAMERA_PASSWORD } = settings;
 
 export const cam = new Cam({
-  hostname: HOSTNAME,
+  hostname: CAMERA_HOSTNAME,
   port: 2020,
-  username: USERNAME,
-  password: PASSWORD,
+  username: CAMERA_USERNAME,
+  password: CAMERA_PASSWORD,
   autoconnect: false,
 });

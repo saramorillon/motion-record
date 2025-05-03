@@ -3,12 +3,12 @@ import { join } from "node:path";
 import { log } from "./log.js";
 import { settings } from "./settings.js";
 
-const { HOSTNAME, USERNAME, PASSWORD, OUT_DIR } = settings;
+const { CAMERA_HOSTNAME, CAMERA_USERNAME, CAMERA_PASSWORD, RECORD_DIR } = settings;
 
-const uri = `rtsp://${USERNAME}:${PASSWORD}@${HOSTNAME}:554/stream1`;
+const uri = `rtsp://${CAMERA_USERNAME}:${CAMERA_PASSWORD}@${CAMERA_HOSTNAME}:554/stream1`;
 
 export function getFfmpegCommand() {
-  const outFile = join(OUT_DIR, getFilename());
+  const outFile = join(RECORD_DIR, getFilename());
   return ffmpeg(uri)
     .inputOptions("-rtsp_transport", "tcp")
     .outputOptions("-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart")

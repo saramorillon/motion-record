@@ -1,4 +1,7 @@
 import { log } from "./log.js";
+import { settings } from "./settings.js";
+
+const { RECORD_DURATION } = settings;
 
 let timeout;
 let command;
@@ -18,5 +21,5 @@ export function record() {
       command.kill();
       command = undefined;
     }
-  }, DURATION);
+  }, RECORD_DURATION);
 }

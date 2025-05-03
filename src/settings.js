@@ -1,9 +1,9 @@
 import { cleanEnv, num, str } from "envalid";
 
 export const settings = cleanEnv(process.env, {
-  HOSTNAME: str(),
-  USERNAME: str(),
-  PASSWORD: str(),
-  OUT_DIR: str(),
-  DURATION: num(),
+  CAMERA_HOSTNAME: str(),
+  CAMERA_USERNAME: str(),
+  CAMERA_PASSWORD: str(),
+  RECORD_DIR: str(),
+  RECORD_DURATION: num(),
 });
