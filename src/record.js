@@ -1,7 +1,11 @@
+import { log } from "./log";
+
 let timeout;
 let command;
 
 export function record() {
+  log("info", "⚡ Event received");
+
   if (command) {
     clearTimeout(timeout);
   } else {
