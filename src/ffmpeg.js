@@ -14,7 +14,8 @@ export function getFfmpegCommand() {
     .outputOptions("-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart")
     .output(outFile)
     .on("start", onStart)
-    .on("error", onError);
+    .on("error", onError)
+    .on("end", onEnd);
 }
 
 function getFilename() {
@@ -28,11 +29,11 @@ function onStart() {
   log("info", "🎬 Start recording");
 }
 
+function onEnd() {
+  log("info", "✅ Stopped");
+}
+
 function onError(err, stdout, stderr) {
-  if (err.message === "ffmpeg was killed with signal SIGKILL") {
-    log("info", "✅ Stopped");
-  } else {
-    log("error", `❌ Error ${err.message}`);
-    log("error", stderr);
-  }
+  log("error", `❌ Error ${err.message}`);
+  log("error", stderr);
 }

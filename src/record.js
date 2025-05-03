@@ -16,7 +16,7 @@ export function record() {
 
   timeout = setTimeout(() => {
     if (command) {
-      command.kill();
+      command.ffmpegProc.stdin.write("q");
       command = undefined;
     }
   }, RECORD_DURATION);
