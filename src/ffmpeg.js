@@ -1,5 +1,5 @@
-import { join } from "node:path";
 import ffmpeg from "fluent-ffmpeg";
+import { join } from "node:path";
 import { log } from "./log.js";
 import { settings } from "./settings.js";
 
@@ -11,7 +11,7 @@ export function getFfmpegCommand() {
   const outFile = join(OUT_DIR, getFilename());
   return ffmpeg(uri)
     .inputOptions("-rtsp_transport", "tcp")
-    .outputOptions("-c", "copy")
+    .outputOptions("-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart")
     .output(outFile)
     .on("start", onStart)
     .on("error", onError);
@@ -21,7 +21,7 @@ function getFilename() {
   return `recording-${new Date()
     .toISOString()
     .slice(0, -1)
-    .replace(/[^0-9]/g, "_")}.mkv`;
+    .replace(/[^0-9]/g, "_")}.mp4`;
 }
 
 function onStart() {
