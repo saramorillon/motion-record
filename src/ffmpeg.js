@@ -1,11 +1,12 @@
-import ffmpeg from "fluent-ffmpeg";
 import { join } from "node:path";
+import ffmpeg from "fluent-ffmpeg";
 import { log } from "./log.js";
 import { settings } from "./settings.js";
 
-const { CAMERA_HOSTNAME, CAMERA_USERNAME, CAMERA_PASSWORD, RECORD_DIR } = settings;
+const { CAMERA_PROTOCOL, CAMERA_HOSTNAME, CAMERA_USERNAME, CAMERA_PASSWORD, CAMERA_PORT, CAMERA_STREAM, RECORD_DIR } =
+  settings;
 
-const uri = `rtsp://${CAMERA_USERNAME}:${CAMERA_PASSWORD}@${CAMERA_HOSTNAME}:554/stream1`;
+const uri = `${CAMERA_PROTOCOL}://${CAMERA_USERNAME}:${CAMERA_PASSWORD}@${CAMERA_HOSTNAME}:${CAMERA_PORT}/${CAMERA_STREAM}`;
 
 export function getFfmpegCommand() {
   const outFile = join(RECORD_DIR, getFilename());
